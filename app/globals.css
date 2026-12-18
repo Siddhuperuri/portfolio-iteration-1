@@ -506,7 +506,6 @@ h3 {
 .panel__kind,
 .row__kind,
 .case-hero .kind,
-.lab-item header p,
 .note {
   font-family: var(--font-mono);
   letter-spacing: 0;
