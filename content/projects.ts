@@ -377,21 +377,79 @@ export const PROJECTS: Project[] = [
   {
     slug: 'vigil-88',
     title: 'Vigil-88',
-    kind: 'Cybersecurity, brand, UI concept',
+    kind: 'Computer-vision incident detection',
     summary:
-      'Brand identity and UI concept for a cybersecurity platform: a dark visual language and threat-visualisation dashboard wireframes.',
-    tools: ['Figma', 'Illustrator'],
-    tags: ['Brand Identity', 'UI / UX'],
+      'A real-time computer-vision platform that reasons across time: a frame is evidence, not a verdict, and incidents come from accumulated, verified evidence.',
+    role: 'Designer and developer',
+    tools: ['Python', 'ONNX Runtime', 'YOLOX', 'SQLite', 'Electron'],
+    tags: ['Development', 'UI / UX', 'Brand Identity'],
     bg: '#0F0F12',
     fg: '#F3EEE9',
     accent: '#E0243F',
     sections: [
       {
-        title: 'The story',
+        title: 'The idea',
         paragraphs: [
-          'Vigil-88 began as a personal brand exploration: what would a cybersecurity product look like if it felt as considered as consumer design?',
-          'The name nods to vigilance, and the system is dark-coded to read as trustworthy. It uses a crimson and obsidian palette, a sharp geometric logomark and a type hierarchy borrowed from financial dashboards.',
-          'The dashboard wireframes cover alert timelines, network maps and risk heat grids. The interface stays minimal so a lot of information fits without visual noise.',
+          'Most detectors classify one frame at a time. Vigil-88 treats each frame as evidence: frames become tracks, tracks become observations, observations accumulate into verified events, and a verified event becomes a durable incident with its evidence and audit trail.',
+        ],
+      },
+      {
+        title: 'What I built',
+        points: [
+          'Object detection with YOLOX on ONNX Runtime, on the GPU with a CPU fallback, plus multi-object tracking, zones, occupancy and dwell.',
+          'Temporal reasoning with log-odds accumulation, half-life decay and dual-threshold hysteresis, and three event modules: intrusion, person down and abandoned object.',
+          'Eleven verification validators and an eight-factor severity score, both explained per incident.',
+          'A desktop console with a live wall, an incident desk with keyboard triage, camera and zone management, and a per-user Windows installer.',
+        ],
+      },
+      {
+        title: 'Brand and interface',
+        paragraphs: [
+          'The name nods to vigilance, and the system is dark-coded to read as trustworthy: a crimson and obsidian palette, a sharp geometric logomark and a type hierarchy borrowed from financial dashboards. The interface stays minimal so a lot of information fits without visual noise.',
+        ],
+      },
+      {
+        title: 'Limits',
+        points: [
+          'Fire and smoke detection is declared absent: no usable model was found, and no heuristic ships in its place.',
+          'There is no labelled dataset yet, so no measured precision, recall or false-positive rate, and thresholds are untuned defaults.',
+          'The longest sustained run is 120 seconds; the planned 8-hour and 24-hour soaks have not been run.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'faculty-appraisal',
+    title: 'Faculty Appraisal',
+    kind: 'Workflow system for a college',
+    summary:
+      "A digital version of Sri Vasavi Engineering College's faculty self-appraisal form: faculty fill it in section by section, the Head of Department approves and forwards it, and the Principal makes the final decision, with every step audited.",
+    tools: ['Java', 'Spring Boot', 'MySQL', 'Next.js'],
+    tags: ['Development', 'UI / UX', 'Websites'],
+    bg: '#E8E1F5',
+    fg: '#1B1530',
+    accent: '#5B3FD1',
+    sections: [
+      {
+        title: 'The challenge',
+        paragraphs: [
+          "Turn the college's official six-page appraisal form into a workflow without changing it: the headings, column names and cadre-wise maximum marks follow the paper form exactly.",
+        ],
+      },
+      {
+        title: 'What I built',
+        points: [
+          'A faculty interface with every form page, autosave, row editing and the totals the form asks for, then a declaration and a read-only submission.',
+          'The approval chain from Head of Department to Principal, with a review queue and comments, and a console for each role: faculty, HoD, Principal and administrator.',
+          "A PDF report that mirrors the college's form, watermarked as a draft until approval, then generated once and stored unchanged.",
+          'Account management one at a time or from a CSV file, with a forced password change at first sign-in, plus departments, academic years, a versioned scoring policy and an audit trail.',
+        ],
+      },
+      {
+        title: 'Results and limits',
+        points: [
+          'The backend covers the state machine, auth, workflow, every form section, the report and the admin endpoints with 291 tests.',
+          'Self-service password reset, e-mail delivery and single sign-on are not built yet.',
         ],
       },
     ],

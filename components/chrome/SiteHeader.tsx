@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { NAV, SITE } from '@/content/site'
+import { ThemeToggle } from './ThemeToggle'
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -22,7 +23,8 @@ export function SiteHeader() {
     <header ref={header} className="site-header">
       <div className="wrap">
         <Link href="/" className="wordmark" aria-label={`${SITE.short}, home`}>
-          Siddhartha<span>.</span>
+          S<span className="wordmark__rest">iddhartha</span>
+          <span>.</span>
         </Link>
         <nav className="nav" aria-label="Main">
           {NAV.map(item => {
@@ -36,6 +38,7 @@ export function SiteHeader() {
           <a className="btn btn--accent" href={`mailto:${SITE.email}`}>
             Email me
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

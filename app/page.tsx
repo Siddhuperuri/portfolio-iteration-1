@@ -1,65 +1,79 @@
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
-import { FEATURED } from '@/content/projects'
+import Image from 'next/image'
 import { SITE, SKILL_GROUPS } from '@/content/site'
 import { Arrow } from '@/components/Arrow'
 import { Reveal } from '@/components/chrome/Reveal'
 import { WorkStack } from '@/components/home/WorkStack'
-
-const TILTS = [-1.6, 1.2, -0.8, 1.8]
 
 export default function HomePage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap">
-          <h1 id="hero-title">
-            <span className="line">
-              <span>I design it.</span>
-            </span>
-            <span className="line">
-              <span>Then I build it.</span>
-            </span>
-          </h1>
+          <div className="hero__stage">
+            <figure className="hero__shot hero__shot--left">
+              <Link href="/work/halftone-gambit" className="hero__frame" aria-label="Halftone Gambit case study">
+                <Image
+                  src="/images/projects/halftone-gambit.png"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 960px) 30vw, 400px"
+                  style={{ objectPosition: '68% 50%' }}
+                />
+              </Link>
+              <figcaption>Halftone Gambit, chess drawn in glyphs</figcaption>
+            </figure>
 
-          <div className="hero__row">
-            <p className="hero__lede">
-              {SITE.short} Peruri, a creative designer working across UI/UX, branding and websites.
-            </p>
-            <div className="hero__actions">
-              <Link className="btn" href="/work">
-                See the work <Arrow size={18} />
+            <figure className="hero__shot hero__shot--center">
+              <Link href="/work/tetrix" className="hero__frame" aria-label="Tetrix case study">
+                <Image
+                  src="/images/projects/tetrix.png"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 960px) 42vw, 600px"
+                  style={{ objectPosition: '73% 50%' }}
+                />
               </Link>
-              <Link className="btn btn--ghost" href="/contact">
-                Get in touch
+            </figure>
+
+            <figure className="hero__shot hero__shot--right">
+              <Link href="/work/helios" className="hero__frame" aria-label="Helios case study">
+                <Image
+                  src="/images/projects/helios.png"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 960px) 30vw, 400px"
+                  style={{ objectPosition: '84% 38%' }}
+                />
               </Link>
-            </div>
+              <figcaption>
+                Designed and built by
+                <br />
+                {SITE.short} Peruri
+              </figcaption>
+            </figure>
           </div>
 
-          <ul className="covers" aria-label="Featured projects">
-            {FEATURED.map((p, i) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/work/${p.slug}`}
-                  className="cover"
-                  style={
-                    {
-                      '--bg': p.bg,
-                      '--fg': p.fg,
-                      '--accent': p.accent,
-                      '--tilt': `${TILTS[i % TILTS.length]}deg`,
-                    } as CSSProperties
-                  }
-                >
-                  <span className="cover__mark" aria-hidden="true">
-                    {p.title.charAt(0)}
-                  </span>
-                  <span className="cover__title">{p.title}</span>
-                  <span className="cover__kind">{p.kind}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <h1 id="hero-title" className="hero__mark">
+            <span aria-hidden="true">Siddhartha</span>
+            <span className="sr-only">{SITE.name}, creative designer</span>
+          </h1>
+
+          <p className="hero__lede">
+            I design interfaces and then build them: brand systems, websites, 3D games and data
+            products, from the first wireframe to the shipped page.
+          </p>
+          <div className="hero__actions">
+            <Link className="link" href="/work">
+              See the work <Arrow size={16} />
+            </Link>
+            <Link className="link" href="/contact">
+              Get in touch
+            </Link>
+          </div>
         </div>
       </section>
 

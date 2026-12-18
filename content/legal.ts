@@ -23,6 +23,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: 'What this site collects',
     body: [
       'Nothing is collected by the pages themselves. The site does not ask you to sign in, does not run analytics or advertising scripts, and does not set cookies.',
+      'If you switch between light and dark mode, your choice is saved in your own browser so the site remembers it next time. It never leaves your device.',
       'The contact page builds an email for you in your own email app. The text you type there stays in your browser until you send the email yourself.',
     ],
   },

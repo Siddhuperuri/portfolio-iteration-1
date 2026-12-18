@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import { FEATURED } from '@/content/projects'
+import { PROJECTS } from '@/content/projects'
 import { Arrow } from '@/components/Arrow'
 
 export function WorkStack() {
@@ -14,7 +14,7 @@ export function WorkStack() {
           </Link>
         </div>
         <ul className="stack">
-          {FEATURED.map((p, i) => (
+          {PROJECTS.map((p, i) => (
             <li
               key={p.slug}
               className="panel"
