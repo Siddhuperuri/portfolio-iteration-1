@@ -9,14 +9,25 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <Image
-          className="hero__bg"
-          src="/images/portrait.jpg"
-          alt="Siddhartha in silhouette, wearing glasses, with streaks of warm prism light behind him"
-          fill
-          priority
-          sizes="100vw"
-        />
+        <div className="hero__media">
+          <Image
+            className="hero__bg"
+            src="/images/portrait.jpg"
+            alt="Siddhartha in silhouette, wearing glasses, with streaks of warm prism light behind him"
+            fill
+            priority
+            sizes="(max-width: 960px) 100vw, 72vw"
+          />
+          {/* The same photo with only the subject kept, laid over the headline so he stands in front of it. */}
+          <Image
+            className="hero__cutout"
+            src="/images/portrait-cutout.webp"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 960px) 100vw, 72vw"
+          />
+        </div>
         <div className="hero__shade" aria-hidden="true" />
         <div className="wrap hero__inner">
           <div className="hero__left">

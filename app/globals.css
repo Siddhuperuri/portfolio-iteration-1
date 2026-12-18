@@ -317,11 +317,46 @@ h3 {
   background: #0b0908;
   color: #f3efe6;
 }
-.hero__bg {
-  z-index: -2;
+.hero__media {
+  position: absolute;
+  inset: 0;
+}
+.hero__bg,
+.hero__cutout {
   object-fit: cover;
   object-position: 50% 28%;
   animation: hero-in 2.2s var(--ease) both;
+}
+.hero__bg {
+  z-index: -2;
+}
+/* Layers, back to front: photo, shade, headline, cut-out subject, intro and button. */
+.hero__cutout {
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+}
+.hero__left {
+  position: relative;
+  z-index: 1;
+}
+.hero__right {
+  position: relative;
+  z-index: 3;
+}
+@media (min-width: 961px) {
+  /* The photo takes the right side so the subject stands beside the headline and overlaps only its edge. */
+  .hero__media {
+    left: auto;
+    width: 72%;
+  }
+  .hero__bg {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+  }
+  .hero__cutout {
+    display: block;
+  }
 }
 .hero__shade {
   position: absolute;
@@ -1337,7 +1372,8 @@ h3 {
     opacity: 1;
     transform: none;
   }
-  .hero__bg {
+  .hero__bg,
+  .hero__cutout {
     transform: none;
   }
 }
