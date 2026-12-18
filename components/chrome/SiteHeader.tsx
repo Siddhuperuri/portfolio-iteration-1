@@ -12,15 +12,21 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onScroll = () => {
-      if (header.current) header.current.dataset.stuck = String(window.scrollY > 8)
+      if (!header.current) return
+      header.current.dataset.stuck = String(window.scrollY > 8)
+      // On the home page the header sits over the photo hero until the hero scrolls away.
+      const hero = pathname === '/' ? document.querySelector('.hero') : null
+      header.current.dataset.overHero = String(
+        !!hero && window.scrollY < (hero as HTMLElement).offsetHeight - header.current.offsetHeight,
+      )
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
 
   return (
-    <header ref={header} className="site-header">
+    <header ref={header} className="site-header" data-over-hero={pathname === '/' ? 'true' : 'false'}>
       <div className="wrap">
         <Link href="/" className="wordmark" aria-label={`${SITE.short}, home`}>
           S<span className="wordmark__rest">iddhartha</span>

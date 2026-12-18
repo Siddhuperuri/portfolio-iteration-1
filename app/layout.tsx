@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google'
+import { Allerta_Stencil, Hanken_Grotesk, Outfit } from 'next/font/google'
+import '@fontsource/monaspace-argon/400.css'
+import '@fontsource/monaspace-argon/500.css'
 import { SITE } from '@/content/site'
 import { ScrollProgress } from '@/components/chrome/ScrollProgress'
 import { SiteFooter } from '@/components/chrome/SiteFooter'
@@ -7,9 +9,16 @@ import { SiteHeader } from '@/components/chrome/SiteHeader'
 import { SmoothScroll } from '@/components/chrome/SmoothScroll'
 import './globals.css'
 
-const display = Bricolage_Grotesque({
+const display = Outfit({
   subsets: ['latin'],
   variable: '--f-display',
+  display: 'swap',
+})
+
+const stencil = Allerta_Stencil({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--f-stencil',
   display: 'swap',
 })
 
@@ -50,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${stencil.variable}`} suppressHydrationWarning>
       <head>
         {/* Sets the theme before first paint, so a dark-mode visitor never sees a light flash. */}
         <script

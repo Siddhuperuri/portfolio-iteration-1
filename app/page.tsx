@@ -9,69 +9,38 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <div className="hero__stage">
-            <figure className="hero__shot hero__shot--left">
-              <Link href="/work/halftone-gambit" className="hero__frame" aria-label="Halftone Gambit case study">
-                <Image
-                  src="/images/projects/halftone-gambit.png"
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 960px) 30vw, 400px"
-                  style={{ objectPosition: '68% 50%' }}
-                />
-              </Link>
-              <figcaption>Halftone Gambit, chess drawn in glyphs</figcaption>
-            </figure>
-
-            <figure className="hero__shot hero__shot--center">
-              <Link href="/work/tetrix" className="hero__frame" aria-label="Tetrix case study">
-                <Image
-                  src="/images/projects/tetrix.png"
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 960px) 42vw, 600px"
-                  style={{ objectPosition: '73% 50%' }}
-                />
-              </Link>
-            </figure>
-
-            <figure className="hero__shot hero__shot--right">
-              <Link href="/work/helios" className="hero__frame" aria-label="Helios case study">
-                <Image
-                  src="/images/projects/helios.png"
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 960px) 30vw, 400px"
-                  style={{ objectPosition: '84% 38%' }}
-                />
-              </Link>
-              <figcaption>
-                Designed and built by
-                <br />
-                {SITE.short} Peruri
-              </figcaption>
-            </figure>
+        <Image
+          className="hero__bg"
+          src="/images/portrait.jpg"
+          alt="Siddhartha in silhouette, wearing glasses, with streaks of warm prism light behind him"
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="hero__shade" aria-hidden="true" />
+        <div className="wrap hero__inner">
+          <div className="hero__left">
+            <p className="hero__tag">
+              Creative designer,
+              <br />
+              based in {SITE.location.replace(', India', '')}.
+            </p>
+            <h1 id="hero-title" className="hero__title">
+              <span className="line"><span>I Design It.</span></span>
+              <span className="line"><span>Then I</span></span>
+              <span className="line"><span>Build It.</span></span>
+            </h1>
           </div>
-
-          <h1 id="hero-title" className="hero__mark">
-            <span aria-hidden="true">Siddhartha</span>
-            <span className="sr-only">{SITE.name}, creative designer</span>
-          </h1>
-
-          <p className="hero__lede">
-            I design interfaces and then build them: brand systems, websites, 3D games and data
-            products, from the first wireframe to the shipped page.
-          </p>
-          <div className="hero__actions">
-            <Link className="link" href="/work">
-              See the work <Arrow size={16} />
-            </Link>
-            <Link className="link" href="/contact">
-              Get in touch
+          <div className="hero__right">
+            <p>
+              {SITE.short} Peruri, a creative designer working across UI/UX, branding and websites,
+              from the first wireframe to the shipped page.
+            </p>
+            <Link className="pill" href="/work">
+              See the work
+              <span className="pill__icon">
+                <Arrow size={18} />
+              </span>
             </Link>
           </div>
         </div>
