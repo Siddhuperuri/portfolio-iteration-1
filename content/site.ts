@@ -28,21 +28,6 @@ export const EDUCATION = {
   cgpa: '7.19 / 10',
 } as const
 
-export const SKILL_GROUPS = [
-  {
-    label: 'Design',
-    items: ['UI / UX', 'Website Design', 'Logo & Branding', 'Poster & Banner', 'Visual Systems'],
-  },
-  {
-    label: 'Software',
-    items: ['Figma', 'Photoshop', 'Illustrator', 'Lightroom', 'Canva'],
-  },
-  {
-    label: 'Web',
-    items: ['Framer', 'HTML', 'CSS', 'Responsive Design'],
-  },
-] as const
-
 export const HIGHLIGHTS = [
   'Branding and UI concepts for VIGIL-88 (cybersecurity) and PETPONKS (pet platform)',
   'Logos, wireframes and visual assets in Canva, Figma and Framer',

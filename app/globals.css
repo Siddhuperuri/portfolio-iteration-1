@@ -124,7 +124,7 @@ h3 {
   font-family: var(--font-display);
   font-weight: 800;
   line-height: 0.98;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -198,7 +198,7 @@ h3 {
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   padding: 10px 0;
 }
 .wordmark span:last-child {
@@ -573,7 +573,7 @@ h3 {
 .section-head h2 {
   font-size: clamp(2.6rem, 7vw, 6.4rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .stack {
@@ -605,7 +605,7 @@ h3 {
 .panel h3 {
   font-size: clamp(2.8rem, 8vw, 7.4rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 0.92;
 }
 .panel__kind {
@@ -673,7 +673,7 @@ h3 {
   }
 }
 
-/* ── Statement and skills ───────────────────────────── */
+/* ── Statement and capabilities ───────────────────────────── */
 
 .statement {
   background: var(--paper-2);
@@ -684,7 +684,7 @@ h3 {
   font-size: clamp(2rem, 5.4vw, 5rem);
   font-weight: 800;
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 .statement p em {
   font-style: normal;
@@ -694,21 +694,95 @@ h3 {
   margin-top: clamp(24px, 3vw, 40px);
 }
 
-.skills {
+#capabilities-title {
+  font-size: clamp(2.2rem, 4.8vw, 4.6rem);
+}
+.caps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 7vw, 120px);
 }
-.skills h3 {
-  padding-bottom: 14px;
-  margin-bottom: 8px;
-  border-bottom: 2px solid var(--ink);
-  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+.caps__list {
+  border-top: 2px solid var(--ink);
 }
-.skills li {
-  padding-block: 10px;
+.caps__list li {
   border-bottom: 1px solid var(--line);
-  font-size: 18px;
+}
+.caps__list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: clamp(10px, 1.2vw, 18px) 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.7vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: left;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.caps__list button svg {
+  flex: none;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: transform 0.3s var(--ease), opacity 0.2s ease;
+}
+.caps__list button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.caps__list button[aria-pressed='true'] svg {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .caps__list button:hover {
+    color: var(--ink);
+  }
+}
+.caps__detail {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 40px);
+}
+.caps__note {
+  max-width: 40ch;
+  min-height: 3em;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+}
+.caps__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.caps__tools li {
+  padding: 8px 16px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 1.2vw, 17px);
+  color: var(--ink-3);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.caps__tools li[data-used='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.caps__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+.caps__proof span {
+  color: var(--ink-2);
 }
 
 /* ── Contact band ───────────────────────────────────── */
@@ -726,7 +800,7 @@ h3 {
   max-width: 14ch;
   font-size: clamp(3rem, 10vw, 9.4rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 0.9;
 }
 .cta__row {
@@ -831,7 +905,7 @@ h3 {
 .page-head h1 {
   font-size: clamp(3.4rem, 12vw, 11rem);
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
   line-height: 0.88;
 }
 .page-head p {
@@ -894,7 +968,7 @@ h3 {
 .row h2 {
   font-size: clamp(2.2rem, 6vw, 5.6rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 .row__kind {
   margin-top: 8px;
@@ -980,7 +1054,7 @@ h3 {
   margin-top: clamp(32px, 6vw, 96px);
   font-size: clamp(3.4rem, 13vw, 12rem);
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
   line-height: 0.88;
 }
 .case-hero .kind {
@@ -1009,7 +1083,7 @@ h3 {
   font-size: clamp(1.9rem, 4.4vw, 4rem);
   font-weight: 800;
   line-height: 1.06;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .case-story {
   display: grid;
@@ -1070,7 +1144,7 @@ h3 {
   font-family: var(--font-display);
   font-size: clamp(3rem, 11vw, 10rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 0.9;
 }
 .next svg {
@@ -1328,7 +1402,7 @@ h3 {
 .lost h1 {
   font-size: clamp(5rem, 24vw, 22rem);
   font-weight: 800;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.02em;
   line-height: 0.82;
   color: var(--accent-ink);
 }
@@ -1400,7 +1474,7 @@ h3 {
   .panel__art {
     display: none;
   }
-  .skills,
+  .caps,
   .footer-grid,
   .about-grid,
   .contact-grid,

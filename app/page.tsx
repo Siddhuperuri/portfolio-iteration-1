@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { SITE, SKILL_GROUPS } from '@/content/site'
+import { SITE } from '@/content/site'
 import { Arrow } from '@/components/Arrow'
 import { Reveal } from '@/components/chrome/Reveal'
+import { Capabilities } from '@/components/home/Capabilities'
 import { WorkStack } from '@/components/home/WorkStack'
 
 export default function HomePage() {
@@ -73,27 +74,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="skills-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="skills-title">What I use</h2>
-          </div>
-          <Reveal>
-            <div className="skills">
-              {SKILL_GROUPS.map(g => (
-                <div key={g.label}>
-                  <h3>{g.label}</h3>
-                  <ul>
-                    {g.items.map(item => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <Capabilities />
 
       <section className="section cta" aria-labelledby="cta-title">
         <div className="wrap">
